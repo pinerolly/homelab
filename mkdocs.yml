@@ -1,7 +1,7 @@
 site_name: My Homelab
 site_description: Documentation of my home lab, projects, and network architecture
-repo_url: https://github.com/YOUR_USERNAME/homelab   # <-- update this
-repo_name: YOUR_USERNAME/homelab                       # <-- update this
+repo_url: https://github.com/pinerolly/homelab   # <-- update this
+repo_name: pinerolly/homelab                       # <-- update this
 edit_uri: edit/main/docs/
 
 theme:
