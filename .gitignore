@@ -1,0 +1,10 @@
+# Never commit real secrets or keys
+*.key
+*.pem
+*_private_key
+secrets.yml
+.env
+
+# OS / editor junk
+.DS_Store
+Thumbs.db

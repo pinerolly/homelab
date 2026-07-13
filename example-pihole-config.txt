@@ -1,0 +1,13 @@
+# Example: sanitized Pi-hole config reference
+# Replace real values before committing anything like this to GitHub
+
+IP_ADDRESS: 10.0.X.X
+DNS_UPSTREAM: 1.1.1.1, 1.0.0.1
+DOMAIN: yourdomain.local
+INTERFACE: eth0
+
+# Never commit:
+# - real public IPs
+# - passwords / API tokens
+# - WireGuard private keys
+# - your actual home address / ISP details
