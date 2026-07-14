@@ -2,7 +2,7 @@
 
 ## What & Why
 
-This project documents the CyberPower PR1500LCDRT2U UPS integration on the Proxmox host at `192.168.1.40` and the Synology NAS client at `192.168.x.x`.
+This project documents the CyberPower PR1500LCDRT2U UPS integration on the Proxmox host at `192.x.x.x` and the Synology NAS client at `192.168.x.x`.
 
 The goal was to make Proxmox act as the NUT server, expose only the LAN-facing UPS service, and automatically shut down the Synology NAS before the host powers off during a critical battery event.
 
@@ -11,7 +11,7 @@ The goal was to make Proxmox act as the NUT server, expose only the LAN-facing U
 ```mermaid
 flowchart LR
     UPS[CyberPower PR1500LCDRT2U]
-    PVE[Proxmox host\n192.168.1.40]
+    PVE[Proxmox host\n192.x.x.x]
     NUT[NUT server + upsmon]
     NAS[Synology NAS\n192.168.x.x]
     GUESTS[Proxmox guests\nCTs and VMs]
@@ -49,7 +49,7 @@ udevadm trigger --subsystem-match=usb --action=change
 udevadm trigger --subsystem-match=hidraw --action=change
 
 upsc cyberpower@localhost
-upsc cyberpower@192.168.1.40
+upsc cyberpower@192.x.x.x
 ```
 
 ## Important Config Changes
@@ -61,10 +61,10 @@ upsc cyberpower@192.168.1.40
 MODE=netserver
 
 # /etc/nut/upsd.conf
-LISTEN 192.168.1.40 3493
+LISTEN 192.x.x.x 3493
 
 # /etc/nut/upsmon.conf
-MONITOR cyberpower@192.168.1.40 1 monuser secret primary
+MONITOR cyberpower@192.x.x.x 1 monuser secret primary
 NOTIFYCMD /usr/local/sbin/nut-synology-shutdown
 NOTIFYFLAG LOWBATT EXEC
 NOTIFYFLAG FSD EXEC
@@ -143,7 +143,7 @@ The important checks were:
 
 ```bash
 upsc cyberpower@localhost
-upsc cyberpower@192.168.1.40
+upsc cyberpower@192.x.x.x
 sudo -u nut ssh -i /etc/nut/keys/id_proxmox_nas -o BatchMode=yes -o IdentitiesOnly=yes -l nasadmin 192.168.x.x 'sudo -n -l'
 rm -f /run/nut/nut-synology-shutdown.sent
 sudo -u nut env NOTIFYTYPE=LOWBATT DRY_RUN=1 /usr/local/sbin/nut-synology-shutdown
