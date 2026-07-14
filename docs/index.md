@@ -31,6 +31,10 @@ Recent documented work includes NUT-based UPS monitoring on Proxmox, Synology re
 
 - [UPS Shutdown Automation](projects/ups-shutdown-automation.md) — Proxmox NUT server with Synology shutdown hook and ordered guest shutdown behavior
 
+## Contact
+
+If you want to ask about this homelab setup, email me at [pinerolly05@gmail.com](mailto:pinerolly05@gmail.com).
+
 !!! note "Security"
     All configs shown in this site are sanitized — real IPs, domains, and
     credentials are replaced with placeholders before anything is committed.

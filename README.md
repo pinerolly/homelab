@@ -40,6 +40,10 @@ tools and concepts used in production environments.
 - [Troubleshooting Log](docs/troubleshooting.md) — real problems + real fixes
 - `configs/` — sanitized config files (no real IPs, passwords, or keys)
 
+## Contact
+
+If you want to ask about this homelab setup, email me at [pinerolly05@gmail.com](mailto:pinerolly05@gmail.com).
+
 ## 🔒 A note on security
 
 All configs in this repo are sanitized — real IPs, domains, and credentials are
