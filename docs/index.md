@@ -11,6 +11,8 @@ This is my personal homelab where I experiment with self-hosted services, networ
 virtualization, and automation. I use it to build hands-on experience with the same
 tools and concepts used in production environments.
 
+Recent documented work includes NUT-based UPS monitoring on Proxmox, Synology remote shutdown automation, and explicit guest startup/shutdown ordering so the host powers down in a predictable sequence.
+
 ## Hardware
 
 | Device | Role | Specs |
@@ -24,6 +26,10 @@ tools and concepts used in production environments.
 - [Architecture](architecture.md) — how everything fits together
 - [Projects](projects/index.md) — individual writeups per project
 - [Troubleshooting Log](troubleshooting.md) — real problems + real fixes
+
+## Recent Project
+
+- [UPS Shutdown Automation](projects/ups-shutdown-automation.md) — Proxmox NUT server with Synology shutdown hook and ordered guest shutdown behavior
 
 !!! note "Security"
     All configs shown in this site are sanitized — real IPs, domains, and

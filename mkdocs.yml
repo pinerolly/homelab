@@ -35,6 +35,7 @@ nav:
   - Projects:
       - Overview: projects/index.md
       - Proxmox Cluster: projects/example-project.md
+      - UPS Shutdown Automation: projects/ups-shutdown-automation.md
   - Troubleshooting Log: troubleshooting.md
 
 markdown_extensions:
