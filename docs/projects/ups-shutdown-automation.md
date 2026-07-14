@@ -2,7 +2,7 @@
 
 ## What & Why
 
-This project documents the CyberPower PR1500LCDRT2U UPS integration on the Proxmox host at `192.168.1.40` and the Synology NAS client at `192.168.1.6`.
+This project documents the CyberPower PR1500LCDRT2U UPS integration on the Proxmox host at `192.168.1.40` and the Synology NAS client at `192.168.x.x`.
 
 The goal was to make Proxmox act as the NUT server, expose only the LAN-facing UPS service, and automatically shut down the Synology NAS before the host powers off during a critical battery event.
 
@@ -13,7 +13,7 @@ flowchart LR
     UPS[CyberPower PR1500LCDRT2U]
     PVE[Proxmox host\n192.168.1.40]
     NUT[NUT server + upsmon]
-    NAS[Synology NAS\n192.168.1.6]
+    NAS[Synology NAS\n192.168.x.x]
     GUESTS[Proxmox guests\nCTs and VMs]
 
     UPS -->|USB HID| PVE
@@ -98,7 +98,7 @@ The USB device was visible, but `usbhid-ups` would not connect until the hidraw 
 
 1. `upsmon` watches the UPS state on the Proxmox host.
 2. If the UPS reaches `LOWBATT` or `FSD`, the notify command runs `/usr/local/sbin/nut-synology-shutdown`.
-3. The hook uses SSH key-based access as `pinerolly05` on `192.168.1.6`.
+3. The hook uses SSH key-based access as `nasadmin` on `192.168.x.x`.
 4. The Synology account must have passwordless sudo for the shutdown command.
 5. A lock file at `/run/nut/nut-synology-shutdown.sent` prevents repeated shutdown calls during the same outage.
 6. When power returns and `ONLINE` fires, the lock file is cleared so the next outage can trigger again.
@@ -106,7 +106,7 @@ The USB device was visible, but `usbhid-ups` would not connect until the hidraw 
 ## Synology Requirements
 
 ```sudoers
-pinerolly05 ALL=(root) NOPASSWD: /usr/syno/sbin/synopoweroff, /sbin/poweroff, /sbin/shutdown
+nasadmin ALL=(root) NOPASSWD: /usr/syno/sbin/synopoweroff, /sbin/poweroff, /sbin/shutdown
 ```
 
 ## Proxmox Guest Order
@@ -144,7 +144,7 @@ The important checks were:
 ```bash
 upsc cyberpower@localhost
 upsc cyberpower@192.168.1.40
-sudo -u nut ssh -i /etc/nut/keys/id_proxmox_nas -o BatchMode=yes -o IdentitiesOnly=yes -l pinerolly05 192.168.1.6 'sudo -n -l'
+sudo -u nut ssh -i /etc/nut/keys/id_proxmox_nas -o BatchMode=yes -o IdentitiesOnly=yes -l nasadmin 192.168.x.x 'sudo -n -l'
 rm -f /run/nut/nut-synology-shutdown.sent
 sudo -u nut env NOTIFYTYPE=LOWBATT DRY_RUN=1 /usr/local/sbin/nut-synology-shutdown
 ```
