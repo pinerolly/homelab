@@ -8,3 +8,5 @@ secrets.yml
 # OS / editor junk
 .DS_Store
 Thumbs.db
+.venv/
+site/

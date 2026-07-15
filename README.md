@@ -28,6 +28,7 @@ tools and concepts used in production environments.
 | Project | Description | Status |
 |---|---|---|
 | [Proxmox Cluster](docs/projects/example-project.md) | Virtualization host running multiple VMs/LXCs | ✅ Done |
+| [Tailscale + Home Assistant Remote Access](docs/projects/tailscale-home-assistant-remote-access.md) | Private remote access to Home Assistant through Tailscale with proxy and route advertisement setup | ✅ Done |
 | Pi-hole DNS | Network-wide ad blocking + local DNS | ✅ Done |
 | WireGuard VPN | Remote access into the homelab | 🚧 In progress |
 

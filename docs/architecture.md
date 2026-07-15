@@ -22,6 +22,26 @@ High-level overview of how everything in the homelab fits together.
 
 ## Diagram
 
-![Architecture Diagram](diagrams/network-overview.png)
+```mermaid
+flowchart LR
+	Internet[Internet]
+	Router[Router / Firewall]
+	Proxmox[Proxmox Host]
+	PiHole[Pi-hole LXC]
+	WireGuard[WireGuard LXC]
+	Services[Service VMs and LXCs]
+	IoT[IoT VLAN]
+	Guest[Guest VLAN]
+
+	Internet --> Router
+	Router --> Proxmox
+	Proxmox --> PiHole
+	Proxmox --> WireGuard
+	Proxmox --> Services
+	Router --> IoT
+	Router --> Guest
+```
+
+For exported PNG/SVG diagrams, see [Diagrams](diagrams/README.md).
 
 <!-- Update this section as your lab grows -->

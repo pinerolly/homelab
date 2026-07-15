@@ -52,4 +52,4 @@ Proxmox Host (10.0.0.10)
 
 ## Configs
 
-See [`configs/`](../../configs/) for sanitized config files referenced in this project.
+See [configs/](https://github.com/pinerolly/homelab/tree/main/configs) for sanitized config files referenced in this project.

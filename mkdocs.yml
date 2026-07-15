@@ -32,10 +32,12 @@ theme:
 nav:
   - Home: index.md
   - Architecture: architecture.md
+  - Diagrams: diagrams/README.md
   - Projects:
       - Overview: projects/index.md
       - Proxmox Cluster: projects/example-project.md
       - UPS Shutdown Automation: projects/ups-shutdown-automation.md
+      - Tailscale + Home Assistant Remote Access: projects/tailscale-home-assistant-remote-access.md
   - Troubleshooting Log: troubleshooting.md
 
 markdown_extensions:
